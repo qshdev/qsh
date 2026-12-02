@@ -8,6 +8,7 @@ Hello everyone!, welcome to *Quercus*, my command-line for Linux and MacOs, made
 ```bash
 git clone https://github.com/Linemoux/Quercus
 cd Quercus
+chmod +x install.sh
 ./install.sh
 ```
 
