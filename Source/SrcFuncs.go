@@ -34,18 +34,8 @@ func PromptStyle() string {
 	return prompt
 }
 
-func configPath() string {
-	exe,err := os.Executable()
-
-	if err != nil {
-		return "quercus.json"
-	}
-
-	return filepath.Join(filepath.Dir(exe),"quercus.json")
-}
-
 func loadConfig() {
-	data,err := os.ReadFile(configPath())
+	data,err := os.ReadFile(configPath)
 
 	if err != nil {
 		return
@@ -59,7 +49,7 @@ func loadConfig() {
 	}
 
 	if cfg.User != "" {User = cfg.User}
-	if cfg.Hostname != "" {hostname = cfg.Hostname}
+	if cfg.Hostname != "" {Hostname = cfg.Hostname}
 	if c, ok := colormap[cfg.Pathcolor]; ok {
 		PATHCOLOR = c
 	}

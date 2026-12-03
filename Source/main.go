@@ -10,7 +10,7 @@ import (
 
 func bye1(User string) {		//for ^C
 	if User == "NOUSER" {
-		fmt.Println("\nGoodbye!\n")
+		fmt.Println("\nGoodbye!\n") //start with \n
 		return
 	}
 
@@ -21,7 +21,7 @@ func bye1(User string) {		//for ^C
 
 func bye2(User string) {		//for typed
 	if User == "NOUSER" {
-		fmt.Println("Goodbye!\n")
+		fmt.Println("Goodbye!\n") //no \n in start
 		return
 	}
 

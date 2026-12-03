@@ -24,6 +24,7 @@ var (
 	INPUTCOLOR = WHITE  // }-- edit in quercus.json
 	User string		    // |
 	Hostname string	    //-|
+	configPath = fmt.Sprintf("%v/.config/qsh/quercus.json",os.Getenv("HOME"))
 	comd string
 	input = bufio.NewReader(os.Stdin) //reader
 )
@@ -39,9 +40,9 @@ var colorMap = map[string]string{
 type Config struct{
 	User string `json:"user"`
 	Hostname string `json:"hostname"`
-	Pathcolor string `json:"path_color"`	//json refs
-	Usercolor string `json:"user_color"`
-	Inputcolor string `json:"input_color"`
+	Pathcolor string `json:"path"`	//json refs
+	Usercolor string `json:"userColor"`
+	Inputcolor string `json:"inputColor"`
 }
 type commands struct{
 	Comm string

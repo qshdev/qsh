@@ -1,23 +1,36 @@
 #!/bin/sh
 set -e
 
-if command -v dnf >/dev/null 2>&1; then
-    sudo dnf install -y golang >/dev/null 2>&1
+if ! command -v go >/dev/null 2>&1; then
 
-elif command -v apt >/dev/null 2>&1; then
-    sudo apt update -qq >/dev/null 2>&1
-    sudo apt install -y golang-go >/dev/null 2>&1
+    if command -v dnf >/dev/null 2>&1; then
+        sudo dnf install -y golang >/dev/null 2>&1
 
-elif command -v pacman >/dev/null 2>&1; then
-    sudo pacman -Sy --noconfirm go >/dev/null 2>&1
+    elif command -v apt >/dev/null 2>&1; then
+        sudo apt update -qq >/dev/null 2>&1
+        sudo apt install -y golang-go >/dev/null 2>&1
 
-elif command -v brew >/dev/null 2>&1; then
-    brew install go >/dev/null 2>&1
+    elif command -v pacman >/dev/null 2>&1; then
+        sudo pacman -Sy --noconfirm go >/dev/null 2>&1
 
-else
-	printf 'Unsoported package manager, install go manually and type "go build -o "$HOME/.local/bin/qsh" ./Source" to compile.'
-    exit 1
+    elif command -v brew >/dev/null 2>&1; then
+        brew install go >/dev/null 2>&1
+
+    else
+        printf 'Unsupported package manager.\nInstall Go manually and run:\n\ngo build -o "$HOME/.local/bin/qsh" ./Source\n'
+        exit 1
+    fi
+
 fi
 
+mkdir -p "$HOME/.config/qsh"
+mkdir -p "$HOME/.local/bin"
+cp Source/quercus.json "$HOME/.config/quercus/quercus.json"
 go build -o "$HOME/.local/bin/qsh" ./Source
-printf '\033[32mDone\033[0m! Welcome to Quercus. \033[34mv: 0.2.0\033[0m\ntype \033[33m"help"\033[0m to see available commands. Type \033[32m"qsh"\033[0m in your terminal to start the shell everytime. \033[33mNote\033[0m: Cusmize your shell editing the json file in Quercus/Source/quercus.json , \033[34menjoy!\033[0m :)'
+
+printf '\033[32mDone\033[0m! Welcome to Quercus. \033[34mv: 0.2.0\033[0m\n'
+printf 'Type \033[33mhelp\033[0m to see available commands.\n'
+printf 'Type \033[32mqsh\033[0m in your terminal to start the shell.\n'
+printf '\033[33mNote\033[0m: Customize the shell by editing:\n'
+printf '\033[34m%s/Quercus/Source/quercus.json\033[0m\n' "$HOME"
+printf '\033[34mEnjoy!\033[0m :)\n'
