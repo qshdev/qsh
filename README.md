@@ -1,4 +1,5 @@
-<h1 style="display: inline-block; margin: 1;">Quercus Shell -- QSH<img src="docs/media/logo.jpg" alt="Logo" style="display: inline-block; border-radius: 30%; width: 100px; margin-left: 200px;"/></h1>
+<table><tr><td align="left" valign="middle"><h1></h1></td><td align="right" valign="middle"><img src="docs/media/logo.jpg" width="100" alt="Quercus Shell Logo" style="border-radius: 22px;"></td></tr></table>
+
 ### Welcome!
 
 Hello everyone!, welcome to *Quercus*, my command-line for Linux and MacOs, made simple, for simple users, enjoy the UX!
