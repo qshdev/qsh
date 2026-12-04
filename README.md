@@ -1,4 +1,4 @@
-# Quercus Shell -- QSH
+<h1 align="center">Quercus Shell -- QSH<img src="docs/media/logo.jpg" alt="Logo" width="50"/></h1>
 
 ### Welcome!
 
