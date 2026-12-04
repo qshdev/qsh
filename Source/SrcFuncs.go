@@ -5,7 +5,6 @@ import (
 	"os"
 	"strings"
 	"encoding/json"
-	"path/filepath"
 )
 
 func help() {
@@ -50,15 +49,15 @@ func loadConfig() {
 
 	if cfg.User != "" {User = cfg.User}
 	if cfg.Hostname != "" {Hostname = cfg.Hostname}
-	if c, ok := colormap[cfg.Pathcolor]; ok {
+	if c, ok := colorMap[cfg.Pathcolor]; ok {
 		PATHCOLOR = c
 	}
 
-	if c,ok := colormap[cfg.Usercolor];ok{
+	if c,ok := colorMap[cfg.Usercolor];ok{
 		USERCOLOR = c
 	}
 
-	if c,ok := colormap[cfg.Inputcolor];ok{
+	if c,ok := colorMap[cfg.Inputcolor];ok{
 		INPUTCOLOR = c
 	}
 }
