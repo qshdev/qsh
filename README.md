@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="75%" valign="middle">
-      <h1>Quercus Shell -- QSH</h1>
+      <h1> Quercus Shell -- QSH </h1>
     </td>
     <td width="25%" align="right" valign="middle">
       <img src="docs/media/logo.jpg" width="100" alt="QSH Logo">
