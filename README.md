@@ -1,10 +1,10 @@
 <table>
   <tr>
-    <td width="75%" valign="middle">
-      <h1> Quercus Shell -- QSH </h1>
+    <td width="80%" valign="middle">
+      <h1>Quercus Shell -- QSH</h1>
     </td>
-    <td width="25%" align="right" valign="middle">
-      <img src="docs/media/logo.jpg" width="100" alt="QSH Logo">
+    <td width="20%" align="center" valign="middle">
+      <img src="docs/media/logo.png" width="100" alt="QSH Logo">
     </td>
   </tr>
 </table>
