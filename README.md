@@ -1,4 +1,13 @@
-<table><tr><td align="left" valign="middle"><h1></h1></td><td align="right" valign="middle"><img src="docs/media/logo.jpg" width="100" alt="Quercus Shell Logo" style="border-radius: 22px;"></td></tr></table>
+<table>
+  <tr>
+    <td width="75%" valign="middle">
+      <h1>Quercus Shell -- QSH</h1>
+    </td>
+    <td width="25%" align="right" valign="middle">
+      <img src="docs/media/logo.jpg" width="100" alt="QSH Logo">
+    </td>
+  </tr>
+</table>
 
 ### Welcome!
 
