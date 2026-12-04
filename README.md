@@ -1,4 +1,7 @@
-<h1 align="center">Quercus Shell -- QSH<img src="docs/media/logo.jpg" alt="Logo" width="50"/></h1>
+<div style="display: flex; align-items: center; justify-content: space-between;">
+  <h1 style="margin: 0;">Quercus Shell -- QSH</h1>
+  <img src="docs/media/logo.jpg" alt="Logo" style="border-radius: 10px; width: 50px;"/>
+</div>
 
 ### Welcome!
 
