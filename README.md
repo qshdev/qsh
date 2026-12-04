@@ -1,13 +1,16 @@
 # Quercus Shell -- QSH
 
 ### Welcome!
+
 Hello everyone!, welcome to *Quercus*, my command-line for Linux and MacOs, made simple, for simple users, enjoy the UX!
 
 ## Install
 
+Remember you can download the bin from qsh/bin/os/arch/qsh if your device is compatible.
+
 ```bash
-git clone https://github.com/Linemoux/Quercus
-cd Quercus
+git clone https://github.com/qshdev/qsh
+cd qsh
 ./install.sh
 ```
 
