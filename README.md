@@ -1,6 +1,6 @@
 <div style="display: flex; align-items: center; justify-content: space-between;">
   <h1 style="margin: 0;">Quercus Shell -- QSH</h1>
-  <img src="docs/media/logo.jpg" alt="Logo" style="border-radius: 10px; width: 50px;"/>
+  <img src="docs/media/logo.jpg" alt="Logo" style="border-radius: 30px; width: 200px;"/>
 </div>
 
 ### Welcome!
