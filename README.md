@@ -11,21 +11,31 @@
 
 ### Welcome!
 
-Hello everyone!, welcome to *Quercus*, my command-line for Linux and MacOs, made simple, for simple users, enjoy the UX!
+Hello everyone!, welcome to *Quercus*, my command-line for Linux, MacOs & Android(*Termux*), made simple, for simple users, enjoy the UX!
 
 ## Install
 
-Remember you can download the bin from qsh/bin/os/arch/qsh if your device is compatible.
+Remember you can download the bin from qsh/bin/OS/ARCH/qsh if your device is compatible.
 
 ```bash
 git clone https://github.com/qshdev/qsh
 cd qsh
 ./install.sh
 ```
+OR manually:
 
+```bash
+git clone https://github.com/qshdev/qsh
+cd qsh
+mkdir -p "$HOME/.config/qsh" && mkdir -p "$HOME/.local/bin/"
+cp Source/quercus.json "$HOME/.config/qsh/quercus.json"
+cd bin && cd OS && cd ARCH # Replace OS to your OS and ARCH to your architecture. 
+cp qsh "$HOME/.local/bin/qsh"
+qsh
+```
 ### Requirements
 
-- Linux / MacOs
+- Linux / MacOs / Android(Termux)
 - Supported package managers:
   - apt
   - dnf

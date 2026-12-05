@@ -17,7 +17,7 @@ if ! command -v go >/dev/null 2>&1; then
         brew install go >/dev/null 2>&1
 
     else
-        printf 'Unsupported package manager.\nInstall Go manually and run:\n\ngo build -o "$HOME/.local/bin/qsh" ./Source\n'
+        printf '\033[41mError\033[0m: Unsupported package manager.  Install Go manually & run >> \n\ngo build -o "$HOME/.local/bin/qsh" ./Source \033[33mOR\033[0m download the precompilated bin in /bin/OS/ARCH/qsh\n'
         exit 1
     fi
 

@@ -43,7 +43,7 @@ func loadConfig() {
 	var cfg Config
 
 	if err := json.Unmarshal(data,&cfg); err != nil {
-		fmt.Printf("%sWarn%s: json corrupted: %v\n",BLOCKYELLOW,RESET,err)
+		fmt.Printf("%sWarn%s: json corrupted: %v\n",YELLOW,RESET,err)
 		return
 	}
 

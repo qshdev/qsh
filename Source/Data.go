@@ -76,6 +76,7 @@ var helptxt = []commands{
     {"time", "show the current time."},
     {"whoami", "show your username."},
 }
+
 func init(){
 	usr := os.Getenv("USER")
 	if usr == ""{

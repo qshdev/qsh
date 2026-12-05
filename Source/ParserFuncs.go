@@ -21,7 +21,7 @@ func valuate() string {
 	parts := strings.Fields(comd)
 
 	if len(parts) == 0 {
-		fmt.Printf("%sVoidCommand%s: Type \"help\" to see available commands.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%sVoidCommand%s: Type \"help\" to see available commands.\n",YELLOW,RESET)
 		return ""
 	}
 
@@ -97,18 +97,18 @@ func valuate() string {
 */
 func backdir() {
 	if err := os.Chdir(".."); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
 func cat(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%scat%s: missing path.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%scat%s: missing path.\n",YELLOW,RESET)
 		return
 	}
 
 	if len(args) > 1 {
-		fmt.Printf("%scat%s: too many arguments.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%scat%s: too many arguments.\n",YELLOW,RESET)
 		return
 	}
 
@@ -117,21 +117,21 @@ func cat(args []string) {
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
 func cd(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%scd%s: not enought arguments.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%scd%s: not enought arguments.\n",YELLOW,RESET)
 		return
 	} else if len(args) > 1 {
-		fmt.Printf("%scd%s: too many arguments.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%scd%s: too many arguments.\n",YELLOW,RESET)
 		return
 	}
 
 	if err := os.Chdir(args[0]); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 		return
 	}
 }
@@ -142,7 +142,7 @@ func clear() {
 	cmd.Stderr = cmd.Stderr
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s:  %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s:  %q\n",RED,RESET,err)
 	}
 }
 
@@ -152,7 +152,7 @@ func date() {
 
 func echo(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%secho%s: not enought arguments.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%secho%s: not enought arguments.\n",YELLOW,RESET)
 		return
 	}
 
@@ -163,12 +163,12 @@ func echo(args []string) {
 
 func runbin(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%srunbin%s: missing file.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%srunbin%s: missing file.\n",YELLOW,RESET)
 		return
 	}
 
 	if len(args) > 1 {
-		fmt.Printf("%srunbin%s: too many arguments.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%srunbin%s: too many arguments.\n",YELLOW,RESET)
 		return
 	}
 
@@ -178,7 +178,7 @@ func runbin(args []string) {
 	cmd.Stdin = os.Stdin
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
@@ -194,7 +194,7 @@ func showinfo() {
 
 func compilec(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%sgcc%s: missing file.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%sgcc%s: missing file.\n",YELLOW,RESET)
 		return
 	}
 
@@ -203,13 +203,13 @@ func compilec(args []string) {
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
 func compilecpp(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%sg++%s: missing file.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%sg++%s: missing file.\n",YELLOW,RESET)
 		return
 	}
 
@@ -218,7 +218,7 @@ func compilecpp(args []string) {
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
@@ -229,7 +229,7 @@ func list(args []string) {
 		cmd.Stderr = os.Stderr
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	}
@@ -240,7 +240,7 @@ func list(args []string) {
 		cmd.Stderr = os.Stderr
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	}
@@ -248,12 +248,12 @@ func list(args []string) {
 
 func mkdir(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%smkdir%s: missing name.\n", BLOCKYELLOW, RESET)
+		fmt.Printf("%smkdir%s: missing name.\n",YELLOW,RESET)
 		return
 	}
 
 	if err := os.Mkdir(args[0], 0755); err != nil {
-		fmt.Printf("%sError%s: %q\n", BLOCKRED, RESET, err)
+		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
@@ -265,7 +265,7 @@ func nano(args []string) {
 		cmd.Stdin = os.Stdin
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	} else {
@@ -275,7 +275,7 @@ func nano(args []string) {
 		cmd.Stdin = os.Stdin
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	}
@@ -289,7 +289,7 @@ func nvim(args []string) {
 		cmd.Stderr = os.Stderr
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	} else {
@@ -299,7 +299,7 @@ func nvim(args []string) {
 		cmd.Stderr = os.Stderr
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 		}
 	}
 }
@@ -315,10 +315,10 @@ func reload() {
 
 func remove(args []string) {
 	if len(args) == 0 {
-		fmt.Printf("%srm%s: missing name.\n", BLOCKYELLOW, RESET)
+		fmt.Printf("%srm%s: missing name.\n",YELLOW,RESET)
 		return
 	} else if len(args) > 1 {
-		fmt.Printf("%srm%s: too many arguments.\n", BLOCKYELLOW, RESET)
+		fmt.Printf("%srm%s: too many arguments.\n",YELLOW,RESET)
 		return
 	}
 
@@ -338,7 +338,7 @@ func remove(args []string) {
 	switch confirm {
 		case "y":
 			if err := os.Remove(args[0]); err != nil {
-				fmt.Printf("%sError%s: %q\n", BLOCKRED, RESET, err)
+				fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			}
 		case "n":
 			fmt.Print("Abort.\n")
@@ -355,7 +355,7 @@ func rnum(args []string) {
 			n,err := strconv.Atoi(args[0]) //to int
 
 			if err != nil {
-				fmt.Printf("%srnum%s: invalid numbers.\n",BLOCKYELLOW,RESET)
+				fmt.Printf("%srnum%s: invalid numbers.\n",YELLOW,RESET)
 				return
 			max = n
 			}
@@ -364,18 +364,18 @@ func rnum(args []string) {
 			n2,e2 := strconv.Atoi(args[1])
 
 			if e1 != nil || e2 != nil {
-				fmt.Printf("%srnum%s: invalid numbers\n",BLOCKYELLOW,RESET)
+				fmt.Printf("%srnum%s: invalid numbers\n",YELLOW,RESET)
 				return
 			}
 			min = n1
 			max = n2
 		default:
-			fmt.Printf("%srnum%s: too many arguments.\n",BLOCKYELLOW,RESET)
+			fmt.Printf("%srnum%s: too many arguments.\n",YELLOW,RESET)
 			return
 	}
 
 	if max <= min {
-		fmt.Printf("%srnum%s: max must be longer than min.\n",BLOCKYELLOW,RESET)
+		fmt.Printf("%srnum%s: max must be longer than min.\n",YELLOW,RESET)
 		return
 	}
 
@@ -385,7 +385,7 @@ func rnum(args []string) {
 func runpy(args []string) {
 	if len(args) == 0 {
 		if err := exec.Command("python").Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 			return
 		}
 	} else {
@@ -395,7 +395,7 @@ func runpy(args []string) {
 		cmd.Stdin = os.Stdin
 
 		if err := cmd.Run(); err != nil {
-			fmt.Printf("%sError%s: %q\n",BLOCKRED,RESET,err)
+			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 		}
 	}
 }
