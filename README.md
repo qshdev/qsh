@@ -27,11 +27,11 @@ OR manually:
 ```bash
 git clone https://github.com/qshdev/qsh
 cd qsh
-mkdir -p "$HOME/.config/qsh" && mkdir -p "$HOME/.local/bin/"
+mkdir -p "$HOME/.config/qsh" "$HOME/.local/bin/"
 cp Source/quercus.json "$HOME/.config/qsh/quercus.json"
-cd bin && cd OS && cd ARCH # Replace OS to your OS and ARCH to your architecture. 
-cp qsh "$HOME/.local/bin/qsh"
-qsh
+cd "bin/<OS>/<ARCH>" # OS = your system (darwin=macos,linux(ubuntu,debian,arch,fedora,etc),android), ARCH = your architecture (amd64 / arm64)
+install -m 755 "bin/<OS>/<ARCH>/qsh" "$HOME/.local/bin/qsh" # Replace OS and ARCH too
+"$HOME/.local/bin/qsh"
 ```
 ### Requirements
 
@@ -46,3 +46,4 @@ qsh
 
 *Quercus* give you a friendly, and basic experience, Quercus is perfect if you are a begginer in this world of terminals.
 Type *help* to see the available *built-in* commands in Quercus, but also you can type system commands.
+**DO NOT** type chsh -s qsh in your shell, why?: qsh isn't able to be your start shell for the moment.
