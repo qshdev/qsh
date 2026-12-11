@@ -1,34 +1,16 @@
 package main
 
 import (
-	"math/rand"
-	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
 )
 
-func bye1(User string) {		//for ^C
-	if User == "NOUSER" {
-		fmt.Println("\nGoodbye!\n") //start with \n
-		return
-	}
+/*
 
-	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
-	cl := clrs[rand.Intn(len(clrs))] //random color
-	fmt.Printf("\nGoodbye %s%s%s!\n",cl,User,RESET)
-}
+	Main bucle
 
-func bye2(User string) {		//for typed
-	if User == "NOUSER" {
-		fmt.Println("Goodbye!\n") //no \n in start
-		return
-	}
-
-	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
-	cl := clrs[rand.Intn(len(clrs))] //random color again
-	fmt.Printf("Goodbye %s%s%s!\n",cl,User,RESET)
-}
+*/
 
 func main() {
 	var cmd string

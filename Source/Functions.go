@@ -5,14 +5,14 @@ import (
 	"os"
 	"strings"
 	"encoding/json"
+	"math/rand"
 )
 
-func help() {
-	fmt.Println("The available commands are: \n")
-	for _, final := range helptxt {
-    	fmt.Printf(" %s%s%s  --  %s\n", GREEN, final.Comm, RESET, final.Desc)
-	}
-}
+/*
+
+	Source Functions
+
+*/
 
 func PromptStyle() string {
 	var prompt string
@@ -96,4 +96,32 @@ func lineinput() string {
 	}
 
 	return strings.TrimSpace(linecmd)
+}
+
+/*
+
+	For break in main bucle:
+
+*/
+
+func bye1(User string) {		//for ^C
+	if User == "NOUSER" {
+		fmt.Println("\nGoodbye!\n") //start with \n
+		return
+	}
+
+	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
+	cl := clrs[rand.Intn(len(clrs))] //random color
+	fmt.Printf("\nGoodbye %s%s%s!\n",cl,User,RESET)
+}
+
+func bye2(User string) {		//for typed
+	if User == "NOUSER" {
+		fmt.Println("Goodbye!\n") //no \n in start
+		return
+	}
+
+	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
+	cl := clrs[rand.Intn(len(clrs))] //random color again
+	fmt.Printf("Goodbye %s%s%s!\n",cl,User,RESET)
 }

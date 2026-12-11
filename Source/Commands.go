@@ -11,97 +11,20 @@ import (
 	"runtime"
 	"strconv"
 )
-/*
 
-	PARSER & STRIP
-
-*/
-func valuate() string {
-	comd = lineinput()
-	parts := strings.Fields(comd)
-
-	if len(parts) == 0 {
-		fmt.Printf("%sVoidCommand%s: Type \"help\" to see available commands.\n",YELLOW,RESET)
-		return ""
-	}
-
-	name := strings.ToLower(parts[0])
-	args := parts[1:]
-
-	switch name {
-		case "exit","quit":
-			// nothing bruh
-		case "backdir","..":											//B
-			backdir()
-		case "cat","showfile","showall","show":							//C
-			cat(args)
-		case "cd","chdir":
-			cd(args)
-		case "clear":
-			clear()
-		case "dt","date":												//D
-			date()
-		case "echo","words":											//E
-			echo(args)
-		case "exe","execute","runbin","./","runbinfile","bin":
-			runbin(args)
-		case "g++","clang++","compcpp","compilecpp":					//G
-			compilecpp(args)
-		case "gcc","clang","compc","compilec":
-			compilec(args)
-		case "help":													//H
-			help()
-		case "hi":
-			if User != "NOUSER" {
-				fmt.Printf("Hello from Quercus, %s!\n",User)
-			} else {
-				fmt.Printf("Hello from Quercus!\n")
-			}
-		case "ls","list":												//L
-			list(args)
-		case "mkdir","makedir":											//M
-			mkdir(args)
-		case "nano","edit","openfile","mod":							//N
-			nano(args)
-		case "nvim","neovim","vim":
-			nvim(args)
-		case "pwd","whereami":											//P
-			pwd()
-		case "reload":													//R
-			reload()
-		case "rm","remove","delete","dl":
-			remove(args)
-		case "rnum":
-			rnum(args)
-		case "runpy","python3","python":
-			runpy(args)
-		case "showinfo":
-			showinfo()
-		case "time","tm":												//T
-			timecmd()
-		case "whoami":													//W
-			fmt.Println(User)
-		default:
-			cmd := exec.Command("sh","-c",comd) //System command
-			cmd.Stdout = os.Stdout
-			cmd.Stdin = os.Stdin
-			cmd.Stderr = os.Stderr
-			_ = cmd.Run()
-	}
-	return name
-}
 /*
 
 	COMMANDS FUNCTIONS
 
 */
-func backdir() {
+
+func backdir() { //Equal to ".."
 	if err := os.Chdir(".."); err != nil {
 		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
 	}
 }
 
-func cat(args []string) {
+func cat(args []string) { //Show file content
 	if len(args) == 0 {
 		fmt.Printf("%scat%s: missing path.\n",YELLOW,RESET)
 		return
@@ -121,7 +44,7 @@ func cat(args []string) {
 	}
 }
 
-func cd(args []string) {
+func cd(args []string) { //Change Directory
 	if len(args) == 0 {
 		fmt.Printf("%scd%s: not enought arguments.\n",YELLOW,RESET)
 		return
@@ -136,7 +59,7 @@ func cd(args []string) {
 	}
 }
 
-func clear() {
+func clear() { //clear terminal/screen
 	cmd := exec.Command("clear")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = cmd.Stderr
@@ -146,11 +69,11 @@ func clear() {
 	}
 }
 
-func date() {
+func date() { //Date bruh
 	fmt.Println(time.Now().Format("02-01-2006"))
 }
 
-func echo(args []string) {
+func echo(args []string) { //Print in upper & count characters
 	if len(args) == 0 {
 		fmt.Printf("%secho%s: not enought arguments.\n",YELLOW,RESET)
 		return
@@ -161,7 +84,7 @@ func echo(args []string) {
 	fmt.Printf("Long: %d\n",utf8.RuneCountInString(towrite))
 }
 
-func runbin(args []string) {
+func runbin(args []string) { //./binary
 	if len(args) == 0 {
 		fmt.Printf("%srunbin%s: missing file.\n",YELLOW,RESET)
 		return
@@ -182,7 +105,7 @@ func runbin(args []string) {
 	}
 }
 
-func showinfo() {
+func showinfo() { //Like a neofetch
 	fmt.Printf("\n%s                   ⣀⣀⡀     %s%sOS%s: %v%s\n",GREEN,RESET,BLUE,RESET,runtime.GOOS,GREEN)
 	fmt.Printf("               ⣀⡀⣠⣾⣿⣿⣷     %s%sHost%s: %s%s\n",RESET,BLUE,RESET,Hostname,GREEN)
 	fmt.Printf("             ⢠⣿⣿⣿⣿⣿⣿⣿⣏⢀    %s%sGo version%s: %v%s\n",RESET,BLUE,RESET,runtime.Version(),GREEN)
@@ -192,13 +115,13 @@ func showinfo() {
 	fmt.Printf("           ⠚⠀⠀⠑⠀⠒⠒⠒        %s%sAt%s: %v\n\n",RESET,BLUE,RESET,time.Now().Format("01-02-2006"))
 }
 
-func compilec(args []string) {
+func compilec(args []string) { //Turn file.c to binary
 	if len(args) == 0 {
 		fmt.Printf("%sgcc%s: missing file.\n",YELLOW,RESET)
 		return
 	}
 
-	cmd := exec.Command("gcc",args...)
+	cmd := exec.Command("gcc",args...)	//Powered with gcc
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
@@ -207,22 +130,29 @@ func compilec(args []string) {
 	}
 }
 
-func compilecpp(args []string) {
+func compilecpp(args []string) { //Turn file.cpp to binary
 	if len(args) == 0 {
 		fmt.Printf("%sg++%s: missing file.\n",YELLOW,RESET)
 		return
 	}
 
-	cmd := exec.Command("g++",args...)
+	cmd := exec.Command("g++",args...)	//Powered with g++
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		fmt.Printf("%sError%s: %q\n",RED,RESET,err)
+		fmt.Printf("%sError%s: %q\n", RED, RESET, err)
 	}
 }
 
-func list(args []string) {
+func help() { //Help text
+	fmt.Printf("The available %scommands%s are:\n", BLUE, RESET)
+	for _, s := range helptxt {			//Show desc per comm
+		fmt.Printf(" %s%s%s  --  %s\n", GREEN, s.Comm, RESET, s.Desc)
+	}
+}
+
+func list(args []string) { //show current dir files
 	if len(args) == 0 {
 		cmd := exec.Command("ls","-v")
 		cmd.Stdout = os.Stdout
@@ -246,7 +176,7 @@ func list(args []string) {
 	}
 }
 
-func mkdir(args []string) {
+func mkdir(args []string) { //make directory
 	if len(args) == 0 {
 		fmt.Printf("%smkdir%s: missing name.\n",YELLOW,RESET)
 		return
@@ -257,7 +187,7 @@ func mkdir(args []string) {
 	}
 }
 
-func nano(args []string) {
+func nano(args []string) { //Nano editor
 	if len(args) > 0 {
 		cmd := exec.Command("nano",args...)
 		cmd.Stdout = os.Stdout
@@ -281,7 +211,7 @@ func nano(args []string) {
 	}
 }
 
-func nvim(args []string) {
+func nvim(args []string) { //Nvim editor
 	if len(args) > 0 {
 		cmd := exec.Command("nvim",args...)
 		cmd.Stdout = os.Stdout
@@ -304,16 +234,16 @@ func nvim(args []string) {
 	}
 }
 
-func pwd() {
+func pwd() { //where am i?
 	pth,_ := os.Getwd()
 	fmt.Println(pth)
 }
 
-func reload() {
+func reload() { //for json config
 	loadConfig()
 }
 
-func remove(args []string) {
+func remove(args []string) { //Remove dir/file
 	if len(args) == 0 {
 		fmt.Printf("%srm%s: missing name.\n",YELLOW,RESET)
 		return
@@ -345,7 +275,8 @@ func remove(args []string) {
 			return
 	}
 }
-func rnum(args []string) {
+
+func rnum(args []string) { //Random number
 	min := 0
 	max := 100
 	switch len(args) {
@@ -382,7 +313,7 @@ func rnum(args []string) {
 	fmt.Printf("%sNumber%s: %d\n",YELLOW,RESET,min+rand.Intn(max-min))
 }
 
-func runpy(args []string) {
+func runpy(args []string) { //Execute a file.py with python3
 	if len(args) == 0 {
 		if err := exec.Command("python").Run(); err != nil {
 			fmt.Printf("%sError%s: %q\n",RED,RESET,err)
@@ -400,7 +331,7 @@ func runpy(args []string) {
 	}
 }
 
-func timecmd() {
+func timecmd() { //Current time
 	hours := time.Now().Format("3 PM")
 	minutes := time.Now().Format("4m")
 	seconds := time.Now().Format("5s")
