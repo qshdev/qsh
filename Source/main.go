@@ -15,7 +15,7 @@ import (
 func main() {
 	var cmd string
 
-	signs := make(chan os.Signal,1) //channel
+	signs := make(chan os.Signal, 1) //channel
 	signal.Notify(signs, os.Interrupt, syscall.SIGTERM)
 
 	go func() {

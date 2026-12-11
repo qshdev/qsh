@@ -6,12 +6,16 @@ import (
 	"fmt"
 )
 
+/*
+	Ansi colors
+*/
+
 const (
 	BOLD string = "\033[1m"
 	RED string = "\033[31m"
 	GREEN string = "\033[32m"
 	YELLOW string = "\033[33m"
-	BLUE string = "\033[34m"		//<-- ansi colors
+	BLUE string = "\033[34m"
 	MAGENTA string = "\033[35m"
 	BLOCKRED string = "\033[41m"
 	BLOCKYELLOW string = "\033[43m"
@@ -25,31 +29,40 @@ var (
 	INPUTCOLOR = WHITE  // }-- edit in quercus.json
 	User string		    // |
 	Hostname string	    //-|
-	configPath = fmt.Sprintf("%v/.config/qsh/quercus.json",os.Getenv("HOME"))
-	comd string
+
+	configPath = fmt.Sprintf("%v/.config/qsh/quercus.json",os.Getenv("HOME")) //json path
+	comd string //for parser
 	input = bufio.NewReader(os.Stdin) //reader
 )
-var colorMap = map[string]string{
-	"RED": RED,
-	"GREEN": GREEN,
-	"YELLOW": YELLOW,
-	"BLUE": BLUE,		//available colors in json
-	"MAGENTA": MAGENTA,
-	"WHITE": WHITE,
-	"RESET": RESET,
+
+var colorMap = map[string]string {
+	"RED": RED,			//--|
+	"GREEN": GREEN,		//  |
+	"YELLOW": YELLOW,	//  |
+	"BLUE": BLUE,		//	}-- available colors in json
+	"MAGENTA": MAGENTA,	//  |
+	"WHITE": WHITE,		//  |
+	"RESET": RESET,		//--|
 }
-type Config struct{
-	User string `json:"user"`
-	Hostname string `json:"hostname"`
-	Pathcolor string `json:"path"`	//json refs
-	Usercolor string `json:"userColor"`
-	Inputcolor string `json:"inputColor"`
+
+type Config struct {
+	User string `json:"user"`				//--|
+	Hostname string `json:"hostname"`		//  |
+	Pathcolor string `json:"path"`			//	}-- json refs
+	Usercolor string `json:"userColor"`		//  |
+	Inputcolor string `json:"inputColor"`	//--|
 }
-type commands struct{
+
+/*
+	To helptxt
+*/
+
+type commands struct {
 	Comm string
 	Desc string
 }
-var helptxt = []commands{
+
+var helptxt = []commands {
     {"backdir", "change directory to the back one."},
     {"cat", "show the content of a file."},
     {"cd", "change the current directory."},
@@ -77,17 +90,23 @@ var helptxt = []commands{
     {"whoami", "show your username."},
 }
 
-func init(){
+/*
+	Calculate Enviroment
+*/
+
+func init() {
 	usr := os.Getenv("USER")
-	if usr == ""{
+	if usr == "" {
 		User = "NOUSER"				//<-- get user in enviroment
-	} else{
+	} else {
 		User = usr
 	}
-	if hostnm, err:= os.Hostname(); err != nil{
+
+	if hostnm, err:= os.Hostname(); err != nil {
 		Hostname = "Unknown"
-	} else{							// <-- also with host
+	} else {					// <-- also with host
 		Hostname = hostnm
 	}
+
 	loadConfig()					//load json
 }

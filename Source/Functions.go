@@ -24,17 +24,21 @@ func PromptStyle() string {
 		currentPath = cut(currentPath)	//--|
 	}
 
+	/*
+		Get exported user
+	*/
+
 	if User == "NOUSER" {
-		prompt = fmt.Sprintf("%s%s%s %s%s%s %sλ%s ",USERCOLOR,Hostname,RESET,PATHCOLOR,currentPath,RESET,INPUTCOLOR,RESET)									//-|
-	} else {																																				// }-- prompt with/without user
-		prompt = fmt.Sprintf("%s%s%s@%s%s%s %s%s%s %sλ%s ",USERCOLOR,User,RESET,USERCOLOR,Hostname,RESET,PATHCOLOR,currentPath,RESET,INPUTCOLOR,RESET)		//-|
+		prompt = fmt.Sprintf("%s%s%s %s%s%s %sλ%s ", USERCOLOR, Hostname, RESET, PATHCOLOR, currentPath, RESET, INPUTCOLOR, RESET)
+	} else {
+		prompt = fmt.Sprintf("%s%s%s@%s%s%s %s%s%s %sλ%s ", USERCOLOR, User, RESET, USERCOLOR, Hostname, RESET, PATHCOLOR, currentPath, RESET, INPUTCOLOR, RESET)
 	}
 
 	return prompt
 }
 
 func loadConfig() {
-	data,err := os.ReadFile(configPath)
+	data, err := os.ReadFile(configPath)
 
 	if err != nil {
 		return
@@ -43,7 +47,7 @@ func loadConfig() {
 	var cfg Config
 
 	if err := json.Unmarshal(data,&cfg); err != nil {
-		fmt.Printf("%sWarn%s: json corrupted: %v\n",YELLOW,RESET,err)
+		fmt.Printf("%sWarn%s: json corrupted: %v\n", YELLOW, RESET, err)
 		return
 	}
 
@@ -53,11 +57,11 @@ func loadConfig() {
 		PATHCOLOR = c
 	}
 
-	if c,ok := colorMap[cfg.Usercolor];ok{
+	if c, ok := colorMap[cfg.Usercolor];ok{
 		USERCOLOR = c
 	}
 
-	if c,ok := colorMap[cfg.Inputcolor];ok{
+	if c, ok := colorMap[cfg.Inputcolor];ok{
 		INPUTCOLOR = c
 	}
 }
@@ -79,7 +83,7 @@ func cut(p string) string {
 
 	if len(parts) > 5 {
 		return parts[0] + "/" + parts[1] + "/…/" +
-		parts[len(parts)-2] + "/" + parts[len(parts)-1]
+		parts[len(parts) - 2] + "/" + parts[len(parts) - 1]
     }
 
 	return p
@@ -91,7 +95,7 @@ func lineinput() string {
 	linecmd, err := input.ReadString('\n')
 
 	if err != nil {
-		fmt.Printf("%sError%s: An error has ocurred, exiting . . .\n",RED,RESET)
+		fmt.Printf("%sError%s: An error has ocurred, exiting . . .\n", RED, RESET)
 		return "exit"
 	}
 
@@ -110,9 +114,9 @@ func bye1(User string) {		//for ^C
 		return
 	}
 
-	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
+	clrs := []string{RED, GREEN, YELLOW, BLUE, MAGENTA}
 	cl := clrs[rand.Intn(len(clrs))] //random color
-	fmt.Printf("\nGoodbye %s%s%s!\n",cl,User,RESET)
+	fmt.Printf("\nGoodbye %s%s%s!\n", cl, User, RESET)
 }
 
 func bye2(User string) {		//for typed
@@ -121,7 +125,7 @@ func bye2(User string) {		//for typed
 		return
 	}
 
-	clrs := []string{RED,GREEN,YELLOW,BLUE,MAGENTA}
+	clrs := []string{RED, GREEN, YELLOW, BLUE, MAGENTA}
 	cl := clrs[rand.Intn(len(clrs))] //random color again
-	fmt.Printf("Goodbye %s%s%s!\n",cl,User,RESET)
+	fmt.Printf("Goodbye %s%s%s!\n", cl, User, RESET)
 }

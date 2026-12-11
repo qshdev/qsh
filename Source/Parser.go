@@ -8,7 +8,9 @@ import (
 )
 
 /*
+
 	PARSER & STRIP
+
 */
 
 func valuate() string {
@@ -16,7 +18,7 @@ func valuate() string {
 	parts := strings.Fields(comd)
 
 	if len(parts) == 0 {
-		fmt.Printf("%sVoidCommand%s: Type \"help\" to see available commands.\n",YELLOW,RESET)
+		fmt.Printf("%sVoidCommand%s: Type \"help\" to see available commands.\n", YELLOW, RESET)
 		return ""
 	}
 
@@ -24,60 +26,74 @@ func valuate() string {
 	args := parts[1:]
 
 	switch name {
-		case "exit","quit":
-			// nothing bruh
-		case "backdir","..":											//B
+		case "exit", "quit":
+
+		case "backdir", "..":											//B
 			backdir()
-		case "cat","showfile","showall","show":							//C
+
+		case "cat", "showfile" ,"showall" , "show":							//C
 			cat(args)
-		case "cd","chdir":
+
+		case "cd" ,"chdir":
 			cd(args)
+
 		case "clear":
 			clear()
-		case "dt","date":												//D
+
+		case "dt" ,"date":												//D
 			date()
-		case "echo","words":											//E
+
+		case "echo" ,"words":											//E
 			echo(args)
-		case "exe","execute","runbin","./","runbinfile","bin":
+
+		case "exe", "execute", "runbin" , "./" , "runbinfile" , "bin":
 			runbin(args)
-		case "g++","clang++","compcpp","compilecpp":					//G
+
+		case "g++", "clang++" ,"compcpp", "compilecpp":					//G
 			compilecpp(args)
-		case "gcc","clang","compc","compilec":
+
+		case "gcc", "clang", "compc", "compilec":
 			compilec(args)
+
 		case "help":													//H
 			help()
+
 		case "hi":
 			if User != "NOUSER" {
-				fmt.Printf("Hello from Quercus, %s!\n",User)
+				fmt.Printf("Hello from Quercus, %s!\n", User)
 			} else {
 				fmt.Printf("Hello from Quercus!\n")
 			}
-		case "ls","list":												//L
+
+		case "ls", "list":												//L
 			list(args)
-		case "mkdir","makedir":											//M
+
+		case "mkdir", "makedir":										//M
 			mkdir(args)
-		case "nano","edit","openfile","mod":							//N
+
+		case "nano", "edit", "openfile", "mod":							//N
 			nano(args)
-		case "nvim","neovim","vim":
+
+		case "nvim", "neovim", "vim":
 			nvim(args)
-		case "pwd","whereami":											//P
+		case "pwd", "whereami":											//P
 			pwd()
 		case "reload":													//R
 			reload()
-		case "rm","remove","delete","dl":
+		case "rm", "remove", "delete", "dl":
 			remove(args)
 		case "rnum":
 			rnum(args)
-		case "runpy","python3","python":
+		case "runpy","python3", "python":
 			runpy(args)
 		case "showinfo":
 			showinfo()
-		case "time","tm":												//T
+		case "time", "tm":												//T
 			timecmd()
 		case "whoami":													//W
 			fmt.Println(User)
 		default:
-			cmd := exec.Command("sh","-c",comd) //System command
+			cmd := exec.Command("sh", "-c",comd) //System command
 			cmd.Stdout = os.Stdout
 			cmd.Stdin = os.Stdin
 			cmd.Stderr = os.Stderr
